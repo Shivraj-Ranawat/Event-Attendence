@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Faculty Profile</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+
+        .card { background: #f9f9f9; padding: 20px; border-radius: 8px; width: 60%; }
+
+        .status-box {
+            padding: 10px;
+            width: 180px;
+            text-align: center;
+            color: white;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .red { background: #e63946; }
+        .green { background: #2a9d8f; }
+
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 10px; text-align: left; }
+        th { background: #e7e7e7; }
+    </style>
+</head>
+
+<body>
+
+<h2>Faculty Profile</h2>
+
+<div class="card">
+    <h3 th:text="${faculty.name}"></h3>
+    <p><b>Email:</b> <span th:text="${faculty.email}"></span></p>
+    <p><b>Department:</b> <span th:text="${faculty.branch}"></span></p>
+
+    <div th:class="'status-box ' + (${isCoordinator} ? 'green' : 'red')">
+        <span th:text="${isCoordinator} ? 'Event Coordinator' : 'Not Coordinator'"></span>
+    </div>
+</div>
+
+<h3>Students Under This Faculty</h3>
+
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Branch</th>
+        <th>Semester</th>
+        <th>View Attendance</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="stu : ${students}">
+        <td th:text="${stu.name}"></td>
+        <td th:text="${stu.rollNo}"></td>
+        <td th:text="${stu.branch}"></td>
+        <td th:text="${stu.semester}"></td>
+
+        <td>
+            <a th:href="@{'/faculty/student/attendance/' + ${stu.id}}">
+                View Attendance
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+
+</html>

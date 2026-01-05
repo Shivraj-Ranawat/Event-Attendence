@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+        body{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(120deg,#6a11cb,#2575fc);padding:20px;}
+        .container{background:#fff;border-radius:12px;box-shadow:0 15px 35px rgba(0,0,0,.2);width:100%;max-width:450px;padding:40px;text-align:center;}
+        h2{color:#333;margin-bottom:30px;font-weight:600;}
+        .input-group{margin-bottom:20px;text-align:left;position:relative;}
+        label{display:block;margin-bottom:8px;color:#555;font-weight:500;}
+        input, select{width:100%;padding:15px 15px 15px 45px;border:1px solid #ddd;border-radius:8px;font-size:16px;transition:.3s;}
+        input:focus, select:focus{border-color:#6a11cb;box-shadow:0 0 0 2px rgba(106,17,203,0.2);}
+        .input-icon{position:absolute;left:15px;top:42px;color:#777;}
+        .error{color:#e74c3c;font-size:14px;margin-top:5px;display:none;}
+        button{width:100%;padding:15px;background:linear-gradient(120deg,#6a11cb,#2575fc);border:none;border-radius:8px;color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:10px;}
+        .password-toggle{position:absolute;right:15px;top:42px;color:#777;cursor:pointer;}
+        .hidden {display: none;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create your account</h2>
+
+    <form id="registerForm" method="POST" action="http://localhost:8080/api/admin/users/register">
+
+        <!-- USER ID -->
+        <div class="input-group">
+            <label for="userId">User ID</label>
+            <i class="fas fa-id-card input-icon"></i>
+            <input type="text" id="userId" name="userId" placeholder="Choose a user ID" required>
+            <div class="error" id="userIdError">User ID is required</div>
+        </div>
+
+        <!-- FIRST NAME -->
+        <div class="input-group">
+            <label for="firstName">First Name</label>
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+            <div class="error" id="firstNameError">First name is required</div>
+        </div>
+
+        <!-- LAST NAME -->
+        <div class="input-group">
+            <label for="lastName">Last Name</label>
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+            <div class="error" id="lastNameError">Last name is required</div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="input-group">
+            <label for="email">Email</label>
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <div class="error" id="emailError">Enter a valid email</div>
+        </div>
+
+        <!-- ROLE -->
+        <div class="input-group">
+            <label for="role">Select Role</label>
+            <i class="fas fa-user-tag input-icon"></i>
+            <select id="role" name="role" required onchange="showExtraFields()">
+                <option value="" disabled selected>Select your role</option>
+                <option value="STUDENT">STUDENT</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="FACULTY">FACULTY</option>
+                <option value="EVENT COORDINATOR">Event Coordinator</option>
+            </select>
+            <div class="error" id="roleError">Please select your role</div>
+        </div>
+
+        <!-- STUDENT EXTRA FIELDS -->
+        <div id="studentFields" class="hidden">
+            <div class="input-group">
+                <label>Branch</label>
+                <i class="fas fa-building input-icon"></i>
+                <input type="text" name="branch" placeholder="Enter branch">
+            </div>
+
+            <div class="input-group">
+                <label>Semester</label>
+                <i class="fas fa-list-ol input-icon"></i>
+                <input type="number" name="sem" placeholder="Enter semester">
+            </div>
+        </div>
+
+        <!-- FACULTY EXTRA FIELDS -->
+        <div id="facultyFields" class="hidden">
+            <div class="input-group">
+                <label>Department</label>
+                <i class="fas fa-building input-icon"></i>
+                <input type="text" name="department" placeholder="Enter department">
+            </div>
+
+            <div class="input-group">
+                <label>Subject</label>
+                <i class="fas fa-book input-icon"></i>
+                <input type="text" name="subject" placeholder="Enter subject">
+            </div>
+        </div>
+
+        <!-- EVENT COORDINATOR EXTRA FIELDS -->
+        <div id="eventFields" class="hidden">
+            <div class="input-group">
+                <label>Event Name</label>
+                <i class="fas fa-calendar input-icon"></i>
+                <input type="text" name="eventName" placeholder="Enter event name">
+            </div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+            <label for="password">Password</label>
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="password" name="password" placeholder="Create a password" required>
+            <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+            <div class="error" id="passwordError">Password is required</div>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="input-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+            <i class="fas fa-eye password-toggle" id="confirmPasswordToggle"></i>
+            <div class="error" id="confirmPasswordError">Passwords do not match</div>
+        </div>
+
+        <button type="submit">Create Account</button>
+
+        <p style="text-align:right; margin-top:12px; font-size:15px;">
+            Already have an account?
+            <a href="login.html" style="color:#2575fc; font-weight:600; text-decoration:none;">
+                Click here
+            </a>
+        </p>
+    </form>
+</div>
+
+<script>
+    // Show/hide extra fields based on role
+    function showExtraFields() {
+        let role = document.getElementById("role").value;
+
+        document.getElementById("studentFields").style.display = "none";
+        document.getElementById("facultyFields").style.display = "none";
+        document.getElementById("eventFields").style.display = "none";
+
+        if (role === "STUDENT") {
+            document.getElementById("studentFields").style.display = "block";
+        }
+        if (role === "FACULTY") {
+            document.getElementById("facultyFields").style.display = "block";
+        }
+        if (role === "EVENT COORDINATOR") {
+            document.getElementById("eventFields").style.display = "block";
+        }
+    }
+
+    // Email, password validations (same as before)
+    const form = document.getElementById("registerForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+    function isValidEmail(mail){
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+    }
+
+    form.addEventListener("submit", function(e){
+        let valid = true;
+
+        if(!isValidEmail(email.value)){
+            emailError.style.display = "block";
+            valid = false;
+        } else emailError.style.display = "none";
+
+        if(password.value !== confirmPassword.value){
+            confirmPasswordError.style.display = "block";
+            valid = false;
+        } else confirmPasswordError.style.display = "none";
+
+        if(!valid) e.preventDefault();
+    });
+
+    function toggle(input, icon){
+        icon.addEventListener("click", ()=>{
+            input.type = input.type === "password" ? "text" : "password";
+            icon.classList.toggle("fa-eye-slash");
+        });
+    }
+    toggle(password, document.getElementById("passwordToggle"));
+    toggle(confirmPassword, document.getElementById("confirmPasswordToggle"));
+</script>
+
+</body>
+</html>
